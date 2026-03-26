@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Enter Student Data</h2>
+
+<form method="POST">
+    {% for feature in feature_columns %}
+        <label>{{ feature }}:</label><br>
+        <input type="number" name="{{ feature }}" required><br><br>
+    {% endfor %}
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if result %}
+    <h3>Prediction: {{ result }}</h3>
+{% endif %}
+{% endblock %}
